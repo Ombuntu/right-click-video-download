@@ -45,7 +45,8 @@ git clone https://github.com/Ombuntu/right-click-video-download.git ~/.local/sha
 
 `install.sh` registers the helper with Firefox and with each Chromium-family browser that has
 a profile in `~/.config`. It points them at the clone, so `git pull` updates the helper; run
-it again after installing another browser.
+it again after installing another browser or pulling an update. It also packs the extension
+into `right-click-video-download.xpi` for Firefox.
 
 Then load the extension:
 
@@ -54,7 +55,10 @@ Then load the extension:
   `gjldmedfngjdhepknoeibnbbobefipnk` (the `key` in the manifest fixes it); the helper only
   answers that ID.
 - **Firefox:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**
-  and choose `extension/manifest.json`. Release Firefox only keeps signed extensions across
+  and choose `right-click-video-download.xpi` (not `manifest.json`: the snap and Flatpak
+  builds receive only the file you pick, so the scripts beside the manifest never arrive and
+  the menu item is missing). Firefox warns that `key` is an unexpected property; that field
+  is Chrome's, and Firefox ignores it. Release Firefox only keeps signed extensions across
   restarts; to keep it, sign it as an unlisted add-on on
   [addons.mozilla.org](https://addons.mozilla.org/developers/) (free and automatic, for
   example with `npx web-ext sign --channel unlisted` in the `extension` folder) and install

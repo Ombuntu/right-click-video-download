@@ -49,3 +49,17 @@ with open(out, "w") as f:
 EOF
   echo "Registered: $d/$HOST.json"
 done
+
+# Firefox loads this packed copy: snap and Flatpak Firefox open files through the desktop
+# portal, which hands over only the one file picked, so an unpacked manifest.json arrives
+# without the scripts next to it.
+python3 - "$HERE/extension" "$HERE/right-click-video-download.xpi" <<'EOF'
+import os, sys, zipfile
+src, out = sys.argv[1:]
+with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+    for root, _, files in os.walk(src):
+        for name in sorted(files):
+            path = os.path.join(root, name)
+            z.write(path, os.path.relpath(path, src))
+EOF
+echo "Built: $HERE/right-click-video-download.xpi (load this one in Firefox)"
