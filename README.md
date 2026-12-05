@@ -12,9 +12,11 @@ systemd user session.
 
 A browser extension cannot run programs, so there are two parts:
 
-- **`extension/`**: the menu item. On click it takes the link you right-clicked, or the
-  embedded frame, or the page, collects the browser's cookies for that URL, and sends both to
-  the helper through the browser's native messaging.
+- **`extension/`**: the menu item. On click it picks a URL: the link you right-clicked;
+  else the embedded frame the video is in; else, for a video in a feed (X, Mastodon and
+  similar), the post it belongs to, found from the link on the post's timestamp; else the
+  page. It collects the browser's cookies for that URL and sends both to the helper through
+  the browser's native messaging.
 - **`video_download_host.py`**: the helper the browser starts. It writes the cookies to a
   private temporary `cookies.txt` (mode 0600), starts yt-dlp as a background systemd user unit
   (so closing the browser does not stop the download), deletes the cookie file when yt-dlp
@@ -68,6 +70,9 @@ Then load the extension:
 
 Right-click and choose **Download video (yt-dlp)**. Downloads are saved as
 `Title [id].ext` in your Videos folder (`xdg-user-dir VIDEOS`).
+
+Tabs that were open before the extension was installed or updated still send the page URL
+for videos in a feed (the whole timeline, which yt-dlp cannot use); reload them once.
 
 Some players, YouTube's among them, replace the browser's menu with their own when you
 right-click the video itself. Right-click next to the player or on a video's thumbnail link
