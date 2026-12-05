@@ -29,42 +29,72 @@ The page URL is used rather than the `<video>` element's source because most sit
 video from a `blob:` URL that nothing outside the page can fetch; yt-dlp finds the video
 on the page instead. Only that one video is downloaded, never the whole playlist it is in.
 
-## Requirements
-
-- `yt-dlp`, with a JavaScript runtime for YouTube (deno is the default): the simplest is
-  `pipx install 'yt-dlp[default]'` plus [deno](https://deno.com). Keep yt-dlp up to date
-  (`pipx upgrade yt-dlp`); sites change and old versions stop working.
-- `ffmpeg`, to merge separate video and audio streams.
-- `python3`, `systemd-run` and `notify-send` (on Ubuntu: `libnotify-bin`).
-- Firefox 121 or newer (the snap works), or Chrome, Chromium, Brave, Edge or Vivaldi.
-
 ## Install
 
+These steps are for Ubuntu; other distributions need the same packages under their own
+names.
+
+1. **Install what it needs.** yt-dlp downloads the video, ffmpeg joins the video and audio
+   streams, deno is the JavaScript runtime yt-dlp uses to unlock YouTube, and
+   `notify-send` shows the notifications.
+
+   ```bash
+   sudo apt install git pipx ffmpeg libnotify-bin
+   pipx install 'yt-dlp[default]'
+   curl -fsSL https://deno.land/install.sh | sh
+   ```
+
+   Keep yt-dlp current with `pipx upgrade yt-dlp`; sites change, and old versions stop
+   working.
+
+2. **Get the code and register the helper.**
+
+   ```bash
+   git clone https://github.com/Ombuntu/right-click-video-download.git ~/.local/share/right-click-video-download
+   ~/.local/share/right-click-video-download/install.sh
+   ```
+
+   `install.sh` registers the helper with Firefox and with each Chromium-family browser
+   that has a profile in `~/.config` (Chrome, Chromium, Brave, Edge, Vivaldi), and packs the
+   extension into `right-click-video-download.xpi` for Firefox. Run it again after
+   installing another browser.
+
+3. **Load the extension in Chrome** (or Chromium, Brave, Edge, Vivaldi):
+   1. Open `chrome://extensions` (in Edge, `edge://extensions`).
+   2. Turn on **Developer mode** (top right).
+   3. Click **Load unpacked** and choose
+      `~/.local/share/right-click-video-download/extension`.
+   4. Check that the card reads **Right-click Video Download** with the ID
+      `gjldmedfngjdhepknoeibnbbobefipnk`. The helper only answers that ID; the `key` in the
+      manifest keeps it the same on every machine.
+
+4. **Load the extension in Firefox** (121 or newer; the snap works):
+   1. Open `about:debugging#/runtime/this-firefox`.
+   2. Click **Load Temporary Add-on...** and choose
+      `~/.local/share/right-click-video-download/right-click-video-download.xpi`. Pick the
+      `.xpi`, not `manifest.json`: the snap and Flatpak builds receive only the file you pick,
+      so the scripts beside the manifest would never arrive and the menu item would be
+      missing.
+   3. Firefox warns that `key` is an unexpected property. That field is Chrome's; Firefox
+      ignores it.
+
+   Release Firefox removes unsigned extensions when it restarts. To keep it, sign it as an
+   unlisted add-on on [addons.mozilla.org](https://addons.mozilla.org/developers/) (free
+   and automatic, for example with `npx web-ext sign --channel unlisted` in the `extension`
+   folder) and install the signed `.xpi` from `about:addons`.
+
+5. **Reload the tabs** that were already open, then right-click a video and choose
+   **Download video (yt-dlp)**. A *Downloading* notification appears, then *Downloaded*.
+
+## Update
+
 ```bash
-git clone https://github.com/Ombuntu/right-click-video-download.git ~/.local/share/right-click-video-download
+git -C ~/.local/share/right-click-video-download pull
 ~/.local/share/right-click-video-download/install.sh
 ```
 
-`install.sh` registers the helper with Firefox and with each Chromium-family browser that has
-a profile in `~/.config`. It points them at the clone, so `git pull` updates the helper; run
-it again after installing another browser or pulling an update. It also packs the extension
-into `right-click-video-download.xpi` for Firefox.
-
-Then load the extension:
-
-- **Chrome, Chromium, Brave, Edge, Vivaldi:** open `chrome://extensions`, turn on
-  **Developer mode**, click **Load unpacked** and choose the `extension` folder. Its ID must be
-  `gjldmedfngjdhepknoeibnbbobefipnk` (the `key` in the manifest fixes it); the helper only
-  answers that ID.
-- **Firefox:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**
-  and choose `right-click-video-download.xpi` (not `manifest.json`: the snap and Flatpak
-  builds receive only the file you pick, so the scripts beside the manifest never arrive and
-  the menu item is missing). Firefox warns that `key` is an unexpected property; that field
-  is Chrome's, and Firefox ignores it. Release Firefox only keeps signed extensions across
-  restarts; to keep it, sign it as an unlisted add-on on
-  [addons.mozilla.org](https://addons.mozilla.org/developers/) (free and automatic, for
-  example with `npx web-ext sign --channel unlisted` in the `extension` folder) and install
-  the signed `.xpi`.
+Then click the reload arrow on the extension's card in `chrome://extensions`, or in Firefox
+remove it in `about:debugging` and load the new `.xpi`, and reload open tabs.
 
 ## Use
 
@@ -96,4 +126,4 @@ without a browser, network or systemd.
 
 ## License
 
-MIT
+MIT; see [LICENSE](LICENSE).
