@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Right-click Video Download",
+  "version": "1.0.0",
+  "description": "Right-click a video, link or page to download it with your local yt-dlp, using this browser's cookies for that site.",
+  "permissions": [
+    "contextMenus",
+    "nativeMessaging",
+    "cookies"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "right-click-video-download@ombuntu.org",
+      "strict_min_version": "121.0"
+    }
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxHu6zADJEb0Pt/twR/LANPgaOJwpJvDwsl/j19fbpaYlGBLbv5v/U1Iy75xbkuVoPrL40JSRun2GgfZtYBZJilCeN19hTk/JH/DsrnBDv7BhPHrxUbaCp/wktkmKYW/kitI1aWda8hKlHmLRSaBnB8SAtsOCCEn3y3rKEgDH+uwF3cbFYDXRXrlqKei+Yaciccj4vOz1FFUIljIACP91Y3ph+/iG+95f/N2eOZ9u1Waf/0p2hrhEnIzhRHxz8gieRmobry6QRbI0VT3wZPTU5+FjkLAV46m54th/cDRF5Q+qU0ls54Ja9EL+VOv2zLW0kDi+crsMtVyNOvfQ7J+rfwIDAQAB"
+}
