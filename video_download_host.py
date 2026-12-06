@@ -16,8 +16,10 @@ import sys
 import tempfile
 
 HOME = os.path.expanduser("~")
-# Browsers start this with their own PATH, which may not include ~/.local/bin (pipx, pip --user).
-YTDLP = shutil.which("yt-dlp", path=f"{os.environ.get('PATH', '')}:{HOME}/.local/bin") or "yt-dlp"
+# Browsers and systemd start this with their own PATH, which may miss the per-user installs
+# of yt-dlp (pipx, pip --user) and of deno (its installer), the runtime yt-dlp needs for YouTube.
+os.environ["PATH"] = f"{os.environ.get('PATH', '')}:{HOME}/.local/bin:{HOME}/.deno/bin"
+YTDLP = shutil.which("yt-dlp") or "yt-dlp"
 
 
 def videos_dir():
